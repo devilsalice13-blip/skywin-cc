@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promotion - Skywin Club</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#000;color:#eee;padding-bottom:90px}
+.topbar{border-bottom:3px solid #00ff55;padding:15px;text-align:center}
+.logo{font-size:24px;font-weight:800;color:#00ff55}
+.container{max-width:600px;margin:20px auto;padding:0 15px}
+h1{color:#00ff55;text-align:center;margin-bottom:20px}
+.card,.reward{background:#0a0a0a;border:2px solid #00ff55;border-radius:16px;padding:20px;margin-bottom:20px}
+.reward{border-color:#ffd700}
+h2{color:#00ff55;font-size:18px;margin-bottom:15px}
+.gold{color:#ffd700!important}
+.box{display:flex;gap:10px}
+input{flex:1;padding:12px;background:#000;border:2px solid #00ff55;border-radius:10px;color:#fff;min-width:0}
+button{background:linear-gradient(45deg,#00ff55,#ffd700);border:0;padding:10px 18px;border-radius:10px;font-weight:bold;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{border:2px solid #333;border-radius:12px;padding:15px;text-align:center}
+.stat h3{color:#00ff55}.stat p{color:#aaa;font-size:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #222;font-size:14px}
+.claim{background:#000;border:2px solid #ffd700;color:#ffd700}
+.claim:disabled{opacity:.35;cursor:not-allowed}
+.bar{height:8px;background:#222;border-radius:10px;margin-top:6px;overflow:hidden}
+.fill{height:100%;background:#ffd700}
+small{color:#aaa}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#000;display:flex;gap:6px;padding:8px;border-top:3px solid #00ff55}
+.nav a{flex:1;text-align:center;padding:9px;border:2px solid #00ff55;border-radius:10px;color:#00ff55;text-decoration:none;font-size:12px;font-weight:bold}
+.nav .active{background:#00ff55;color:#000}
+#msg{text-align:center;color:#00ff55;margin-bottom:10px;min-height:20px}
+</style></head>
+<body>
+<div class="topbar"><div class="logo">SKYWIN CLUB</div></div>
+<div class="container">
+<h1>Promotion</h1><div id="msg"></div>
+
+<div class="card"><h2>Your Referral Link</h2>
+<div class="box"><input id="refLink" value="https://skywin.club/register?ref=USER123" readonly>
+<button onclick="copy('refLink')">Copy</button></div></div>
+
+<!-- NEW: PLAN REFERRAL LINK -->
+<div class="card" style="border-color:#ffd700">
+<h2 class="gold">🌍 Plan Referral Link</h2>
+<div class="box"><input id="planLink" value="https://skywin.club/register?planref=USER123" readonly>
+<button onclick="copy('planLink')">Copy</button></div>
+<small>Only International Referrals count honge</small>
+<div class="stats" style="margin-top:15px">
+<div class="stat"><h3 id="planMembers">0</h3><p>International Members</p></div>
+<div class="stat"><h3 id="planEarn">$0</h3><p>Plan Earnings</p></div>
+<div class="stat"><h3 id="currentMission">1</h3><p>Current Mission</p></div>
+</div></div>
+
+<div class="card"><h2>Referral Earnings</h2>
+<div class="stats">
+<div class="stat"><h3>$0.00</h3><p>Daily</p></div>
+<div class="stat"><h3>$0.00</h3><p>Monthly</p></div>
+<div class="stat"><h3>0</h3><p>Members</p></div>
+</div></div>
+
+<!-- LOCAL REWARDS -->
+<div class="reward"><h2 class="gold">Referral Rewards</h2>
+<div id="localRewards"></div></div>
+
+<!-- NEW: PLAN REWARDS -->
+<div class="reward"><h2 class="gold">🌍 Plan Referral Rewards</h2>
+<small>Ek mission complete karo, phir next mission start hoga</small>
+<div id="planRewards" style="margin-top:10px"></div></div>
+
+</div>
+<div class="nav"><a href="/home.html">Home</a><a class="active" href="/promotion.html">Promotion</a><a href="/wallet.html">Wallet</a><a href="/profile.html">Profile</a></div>
+
+<script>
+// DEMO DATA - API se ye values lena
+let localMembers=12, planMembers=120; // sirf international
+let claimedLocal=[], claimedPlan=[]; // e.g. [10] , [100]
+
+const localMissions=[[10,10],[20,20],[50,50]];
+const planMissions=[[100,1000],[500,5000],[1000,10000],[2500,25000],[5000,50000]];
+
+function copy(id){
+  let i=document.getElementById(id); i.select();
+  navigator.clipboard?.writeText(i.value);
+  msg("Link copied!");
+}
+function msg(t){document.getElementById('msg').innerText=t}
+
+function render(){
+  // Local
+  localRewards.innerHTML=localMissions.map(([u,b])=>`
+  <div class="item"><span>${u} Members Add<br><small>${Math.min(localMembers,u)}/${u}</small></span>
+  <b style="color:#ffd700">$${b} Bonus</b>
+  <button class="claim" ${localMembers<u||claimedLocal.includes(u)?'disabled':''}
+  onclick="claimLocal(${u},${b})">${claimedLocal.includes(u)?'Claimed':'Claim'}</button></div>`).join('');
+
+  // Plan - sequential unlock
+  let unlocked=true, current=5;
+  planRewards.innerHTML=planMissions.map(([u,b],i)=>{
+    let done=planMembers>=u, isClaimed=claimedPlan.includes(u);
+    let canClaim=unlocked && done && !isClaimed;
+    if(unlocked && !isClaimed) current=i+1;
+    let status=!unlocked?'🔒 Locked':isClaimed?'✅ Completed':done?'🎁 Ready':'▶️ Running';
+    let html=`<div class="item"><span><b>Mission ${i+1}</b> - ${u} International Users<br>
+    <small>${status} | ${Math.min(planMembers,u)}/${u}</small>
+    <div class="bar"><div class="fill" style="width:${Math.min(planMembers/u*100,100)}%"></div></div></span>
+    <b style="color:#ffd700">$${b}</b>
+    <button class="claim" ${canClaim?'':'disabled'} onclick="claimPlan(${u},${b})">
+    ${isClaimed?'Claimed':'Claim'}</button></div>`;
+    if(!isClaimed) unlocked=false; // next tabhi unlock jab ye claim ho
+    return html;
+  }).join('');
+
+  document.getElementById('planMembers').innerText=planMembers;
+  document.getElementById('currentMission').innerText=current;
+  document.getElementById('planEarn').innerText='$'+claimedPlan.reduce((s,u)=>s+planMissions.find(m=>m[0]==u)[1],0);
+}
+
+function claimLocal(u,b){claimedLocal.push(u);msg(`$${b} Claimed!`);render()}
+function claimPlan(u,b){
+  claimedPlan.push(u);msg(`Mission Complete! $${b} Claimed, Next Mission Start!`);render();
+  // Real mein yahan API call: POST /api/promotion/plan-claim {users:u}
+}
+render();
+</script>
+</body></html>
