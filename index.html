@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skywin Club - Betting Platform 2026</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+        background: #0a0a0a;
+        color: #e0e0e0;
+        line-height: 1.7;
+    }
+    
+    /* Top Bar */
+    .topbar {
+        background: #111;
+        border-bottom: 2px solid #00ff66;
+        padding: 15px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: #00ff66;
+        letter-spacing: 2px;
+    }
+    
+    .nav-buttons a {
+        text-decoration: none;
+        padding: 10px 25px;
+        margin-left: 15px;
+        border-radius: 6px;
+        font-weight: 600;
+        transition: 0.3s;
+        display: inline-block;
+    }
+    
+    .login-btn {
+        background: transparent;
+        border: 2px solid #00ff66;
+        color: #00ff66;
+    }
+    
+    .login-btn:hover {
+        background: #00ff66;
+        color: #0a0a0a;
+    }
+    
+    .register-btn {
+        background: #00ff66;
+        color: #0a0a0a;
+    }
+    
+    .register-btn:hover {
+        background: #00cc52;
+    }
+    
+    /* Container */
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 60px 20px;
+    }
+    
+    /* Sections */
+    section {
+        background: #151515;
+        border-left: 4px solid #00ff66;
+        padding: 40px;
+        margin-bottom: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,255,102,0.1);
+    }
+    
+    h1 {
+        color: #00ff66;
+        font-size: 42px;
+        text-align: center;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px rgba(0,255,102,0.3);
+    }
+    
+    h2 {
+        color: #00ff66;
+        font-size: 28px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #333;
+        padding-bottom: 10px;
+    }
+    
+    p {
+        font-size: 17px;
+        color: #ccc;
+        margin-bottom: 15px;
+    }
+    
+    .highlight {
+        color: #00ff66;
+        font-weight: bold;
+    }
+    
+    .warning {
+        background: #2a1a1a;
+        border-left: 4px solid #ff4444;
+        padding: 15px;
+        margin-top: 15px;
+        color: #ff9999;
+        border-radius: 4px;
+    }
+    
+    ol {
+        margin-left: 25px;
+        color: #ccc;
+    }
+    
+    ol li {
+        margin-bottom: 12px;
+        font-size: 17px;
+    }
+    
+    .cta-btn {
+        display: inline-block;
+        background: #00ff66;
+        color: #0a0a0a;
+        padding: 15px 40px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 18px;
+        margin-top: 20px;
+        transition: 0.3s;
+    }
+    
+    .cta-btn:hover {
+        background: #00cc52;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 20px rgba(0,255,102,0.4);
+    }
+    
+    footer {
+        text-align: center;
+        padding: 30px;
+        border-top: 1px solid #222;
+        color: #666;
+        font-size: 14px;
+    }
+    
+    @media (max-width: 768px) {
+        .topbar {
+            padding: 15px 20px;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .nav-buttons a {
+            margin: 5px;
+        }
+        section {
+            padding: 25px 20px;
+        }
+        h1 {
+            font-size: 32px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+    <div class="logo">SKYWIN CLUB</div>
+    <div class="nav-buttons">
+        <a href="/login" class="login-btn">Login</a>
+        <a href="/register" class="register-btn">Register</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- Welcome Section -->
+    <section>
+        <h1>Welcome to Skywin Club</h1>
+        <p style="text-align:center; font-size:18px;">Your premium destination for crash and betting games</p>
+        <div style="text-align:center;">
+            <a href="/register" class="cta-btn">Join Now</a>
+        </div>
+    </section>
+
+    <!-- What is Skywin -->
+    <section>
+        <h2>What is Skywin?</h2>
+        <p>Skywin is a professional betting website from <span class="highlight">France</span> that provides high-quality betting games to players worldwide.</p>
+        <p>We are a <span class="highlight">new platform launched in 2026</span>, built with modern technology to give you the fastest and safest gaming experience.</p>
+        <p>Our platform offers multiple crash games, trading games, and interactive betting options designed for entertainment and fair play.</p>
+    </section>
+
+    <!-- Customer Age -->
+    <section>
+        <h2>Skywin Customer Age Policy</h2>
+        <p>Skywin Club strictly accepts only <span class="highlight">18+ customers</span>.</p>
+        <div class="warning">
+            <strong>Important:</strong> We do not allow users under 18 years of age. Small children may lose money without understanding risks. Age verification is mandatory during registration to protect minors and ensure responsible gaming.
+        </div>
+    </section>
+
+    <!-- How to Register -->
+    <section>
+        <h2>How to Register with Us</h2>
+        <p>Creating your Skywin account is fast and simple. Follow these 3 steps:</p>
+        <ol>
+            <li>Click on the <span class="highlight">Register</span> button at the top of this page</li>
+            <li>Enter your details including your <span class="highlight">Email Address</span> and create a secure <span class="highlight">Password</span></li>
+            <li>Click on the <span class="highlight">Register</span> button to complete your signup</li>
+        </ol>
+        <p>Once registered, you can instantly log in and start playing all games on Skywin Club.</p>
+    </section>
+
+    <!-- Deposit Withdrawal -->
+    <section>
+        <h2>Deposit & Withdrawal Settings</h2>
+        <p>Skywin supports secure and fast transactions for all users.</p>
+        <p><span class="highlight">Deposits:</span> We only accept deposits through <span class="highlight">Binance</span> and <span class="highlight">Payoneer</span> and <span class="highlight">Paypal</span> and <span class="highlight">OKX</span></span>.</p>
+        <p><span class="highlight">Withdrawals:</span> Currently, withdrawals are processed manually through Binance and Payoneer to ensure maximum security for your funds.</p>
+        <p>All deposit and withdrawal requests are handled quickly by our support team.</p>
+    </section>
+
+    <!-- Referral Earnings -->
+    <section>
+        <h2>Referral Earnings Program</h2>
+        <p>Earn extra money by inviting your friends to Skywin Club.</p>
+        <p>Our referral program is simple: For <span class="highlight">every member</span> you bring to our platform, you will receive <span class="highlight">$0.59 USD</span> directly to your account balance.</p>
+        <p>There is no limit to how many friends you can refer. Start sharing your referral link after registration and grow your earnings daily.</p>
+    </section>
+
+</div>
+
+<footer>
+    © 2026 Skywin Club. All Rights Reserved. | 18+ Only | Gamble Responsibly
+</footer>
+
+</body>
+</html>
